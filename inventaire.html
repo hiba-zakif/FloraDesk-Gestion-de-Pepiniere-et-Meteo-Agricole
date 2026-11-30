@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body class="flex">
+    
+    <aside class="bg-[#245C45] text-white p-12 w-fit">
+        <h2 class="mb-12 text-2xl font-semibold">FloraDesk</h2>
+        <nav>
+            <ul class="">
+                <li class="bg-[#3D705A] p-2 rounded-lg"><a href="./index.html">Dashboard</a></li>
+                <li class="p-2"><a href="./inventaire.html">Inventaire</a></li>
+                <li class="p-2"><a href="./meteo.html">Météo</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <section class="bg-[#F6F7F2] p-8 w-full">
+        <h1 class="text-2xl text-[#1C3328] my-2 font-semibold">Inventaire</h1>
+        <p class="text-[#65756B] text-sm mb-8">Explore your plant collection, discover plant details, check stock availability, and easily manage your plants.</p>
+
+       <form id="FiltreRechercheTri" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+           <input id="chercher" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" type="text" placeholder="Search by name or scientific name…">
+           <select id="catégorie" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
+            <option value="">toutes les catégories</option>
+           </select>
+           <select id="trie" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
+            <option value="nom">nom</option>
+            <option value="prix">prix</option>
+            <option value="quatité">quantité</option>
+           </select>
+        </form>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+           <article class="">
+            <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
+            <div class="bg-white p-4 rounded-lg">
+                <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
+                <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
+                <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 items-center">
+                    <span id="prix" class="font-semibold">185 DH</span>
+                    <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 text-[#245C45]">
+                        <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
+                        <button><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
+                    </div>
+                </div>
+            </div>
+           </article>
+           
+           <article class="">
+            <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
+            <div class="bg-white p-4 rounded-lg">
+                <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
+                <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
+                <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 items-center">
+                    <span id="prix" class="font-semibold">185 DH</span>
+                    <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 text-[#245C45]">
+                        <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
+                        <button><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
+                    </div>
+                </div>
+            </div>
+           </article>
+           <article class="">
+            <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
+            <div class="bg-white p-4 rounded-lg">
+                <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
+                <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
+                <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 items-center">
+                    <span id="prix" class="font-semibold">185 DH</span>
+                    <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 text-[#245C45]">
+                        <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
+                        <button><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
+                    </div>
+                </div>
+            </div>
+           </article>
+           <article class="">
+            <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
+            <div class="bg-white p-4 rounded-lg">
+                <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
+                <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
+                <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 items-center">
+                    <span id="prix" class="font-semibold">185 DH</span>
+                    <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 text-[#245C45]">
+                        <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
+                        <button><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
+                    </div>
+                </div>
+            </div>
+           </article>
+           <article class="">
+            <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
+            <div class="bg-white p-4 rounded-lg">
+                <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
+                <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
+                <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 items-center">
+                    <span id="prix" class="font-semibold">185 DH</span>
+                    <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 text-[#245C45]">
+                        <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
+                        <button><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
+                    </div>
+                </div>
+            </div>
+           </article>
+           <article class="">
+            <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
+            <div class="bg-white p-4 rounded-lg">
+                <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
+                <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
+                <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 items-center">
+                    <span id="prix" class="font-semibold">185 DH</span>
+                    <div class="grid grid-cols-1 grid grid-cols-1 md:grid-cols-2 text-[#245C45]">
+                        <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
+                        <button><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
+                    </div>
+                </div>
+            </div>
+           </article>
+           
+       </div>
+    </section>
+
+
+<script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
