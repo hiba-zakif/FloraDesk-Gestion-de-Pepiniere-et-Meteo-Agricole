@@ -9,14 +9,17 @@
 </head>
 <body class="bg-[#F6F7F2] ">
     
-    <header class="bg-[#245C45] text-white p-8 w-full flex items-center justify-between">
+      <header class="bg-[#245C45] text-white p-8 w-full flex items-center justify-between">
         <h2 class="mx-12 font-bold text-2xl">FloraDesk</h2>
-        <nav>
-            <ul class="flex gap-6 mr-12 ">
-                <li class="bg-[#3D705A] p-2 rounded-lg"><a href="./index.html">Dashboard</a></li>
-                <li class="p-2"><a href="./inventaire.html">Inventaire</a></li>
-            </ul>
-        </nav>
+        <div >
+            <div id="menu" class="md:hidden"><i class="fa-solid fa-bars"></i></div>
+            <nav class="hidden md:block">
+                <ul class=" md:flex gap-6 mr-12 ">
+                    <li class="bg-[#3D705A] p-2 md:rounded-lg"><a href="./index.html">Dashboard</a></li>
+                    <li class="p-2 bg-[#3D705A] md:rounded-lg"><a href="./inventaire.html">Inventaire</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main class="bg-[#F6F7F2] p-8 w-full">
@@ -73,6 +76,6 @@
 
 
 <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
-<script type="module" ></script>
+<script type="module" src="./js/script.js"></script>
 </body>
 </html>

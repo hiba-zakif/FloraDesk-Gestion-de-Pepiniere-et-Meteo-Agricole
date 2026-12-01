@@ -11,17 +11,20 @@
     
     <header class="bg-[#245C45] text-white p-8 w-full flex items-center justify-between">
         <h2 class="mx-12 font-bold text-2xl">FloraDesk</h2>
-        <nav>
-            <ul class="flex gap-6 mr-12 ">
-                <li class="bg-[#3D705A] p-2 rounded-lg"><a href="./index.html">Dashboard</a></li>
-                <li class="p-2"><a href="./inventaire.html">Inventaire</a></li>
-            </ul>
-        </nav>
+        <div >
+            <div id="menu" class="md:hidden"><i class="fa-solid fa-bars"></i></div>
+            <nav class="hidden md:block">
+                <ul class=" md:flex gap-6 mr-12 ">
+                    <li class="bg-[#3D705A] p-2 md:rounded-lg"><a href="./index.html">Dashboard</a></li>
+                    <li class="p-2 bg-[#3D705A] md:rounded-lg"><a href="./inventaire.html">Inventaire</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <section class="bg-[#F6F7F2] p-8 w-full">
         <h1 class="text-2xl text-[#1C3328] my-2 font-semibold">Inventaire</h1>
-        <div class="flex justify-between items-center  mb-8 ">
+        <div class="grid grid-flow-row md:grid-flow-col gap-8  items-center  mb-8 ">
             <p class="text-[#65756B] text-sm">Explore your plant collection, discover plant details, check stock availability, and easily manage your plants.</p>
             <button id="afficherModalAjouter" class="bg-[#245C45] text-white p-2 rounded-lg">ajouter une plante</button>
         </div>
@@ -106,6 +109,7 @@
        </div>
     </section>
 
+
     <dialog class="modalAjoute m-auto p-8 rounded-lg">
         <div class="flex justify-between items-center">
             <div>
@@ -166,22 +170,6 @@
 
 
 <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
-<script type="module">
-    document.querySelector("#afficherModalAjouter").addEventListener("click",(()=>{
-        document.querySelector(".modalAjoute").showModal();
-    }))
-
-    document.querySelector("#closeModalAjouter").addEventListener("click",(()=>{
-        document.querySelector(".modalAjoute").close();
-    }))
-
-     document.querySelector("#supprimerPlante").addEventListener("click",(()=>{
-        document.querySelector(".modalSuppression").showModal();
-    }))
-
-    document.querySelector("#annulerSuppression").addEventListener("click",(()=>{
-        document.querySelector(".modalSuppression").close();
-    }))
-</script>
+<script type="module" src="./js/inventaire.js"></script>
 </body>
 </html>
