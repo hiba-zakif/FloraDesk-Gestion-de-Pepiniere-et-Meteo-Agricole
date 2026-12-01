@@ -189,7 +189,16 @@ function afficherPlantes(plantes){
         btnSupprimer.append(iconSupprimer);
         iconSupprimer.className = "fa-solid fa-trash";
 
-        
+        btnSupprimer.addEventListener("click",()=>{
+            const confirmSupression = confirm("etes-vous sure de supprimer cet element!")
+            if(!confirmSupression){
+                console.log("i");
+                return
+            }else{
+                plantes = plantes.filter((e)=>e.id != plante.id)
+                afficherPlantes(plantes);
+            }
+        })
     });
    
 
