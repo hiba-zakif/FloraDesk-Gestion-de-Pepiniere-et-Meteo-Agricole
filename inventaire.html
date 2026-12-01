@@ -41,11 +41,14 @@
            </select>
         </form>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div id="listePlantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
            <article class="">
                 <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
                 <div class="bg-white p-4 rounded-lg">
-                    <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                    <div class="grid grid-cols-2 ">
+                        <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
+                        <p class="bg-[#FCECEA] text-[#B53E36] w-fit p-1 rounded-lg justify-self-end">Stock critique</p>
+                    </div>
                     <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
                     <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-center">
@@ -58,53 +61,7 @@
                 </div>
            </article>
 
-           <article class="">
-                <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
-                <div class="bg-white p-4 rounded-lg">
-                    <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
-                    <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
-                    <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-center">
-                        <span id="prix" class="font-semibold">185 DH</span>
-                        <div class="grid grid-cols-2 md:justify-self-end text-[#245C45]">
-                            <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
-                            <button id="supprimerPlante"><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
-                        </div>
-                    </div>
-                </div>
-           </article>
-
-           <article class="">
-                <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
-                <div class="bg-white p-4 rounded-lg">
-                    <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
-                    <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
-                    <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-center">
-                        <span id="prix" class="font-semibold">185 DH</span>
-                        <div class="grid grid-cols-2 md:justify-self-end text-[#245C45]">
-                            <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
-                            <button id="supprimerPlante"><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
-                        </div>
-                    </div>
-                </div>
-           </article>
-
-           <article class="">
-                <img src="./assets/img/image.png" class="rounded-t-lg w-full h-[140px]" alt="Monstera Deliciosa">
-                <div class="bg-white p-4 rounded-lg">
-                    <p id="category" class="text-[#245C45] text-xs font-semibold">Aromatique</p>
-                    <h3 class="font-semibold text-lg my-2">Menthe Verte</h3>
-                    <p class="text-[#245C45] my-1">exposition : Mi-ombre</p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-center">
-                        <span id="prix" class="font-semibold">185 DH</span>
-                        <div class="grid grid-cols-2 md:justify-self-end text-[#245C45]">
-                            <button class="bg-[#F6F7F2] p-4 rounded-lg"><i class="fa-solid fa-pen-to-square" style="color: #245C45;"></i>&nbsp; edit</button>
-                            <button id="supprimerPlante"><i class="fa-solid fa-trash" style="color: #245C45;"></i></button>
-                        </div>
-                    </div>
-                </div>
-           </article>
+           
            
        </div>
     </section>
@@ -121,55 +78,61 @@
         <form action="" class="mt-4 bg-white">
             <div class="my-2">
                 <label for="name" >Nom du plante *</label><br>
-                <input type="text" class="p-2  rounded-lg border border-[#e2e8e0]  mt-2 w-full" placeholder="entrer le nom du plante" required>
+                <input id="plantDialogueName" type="text" class="p-2  rounded-lg border border-[#e2e8e0]  mt-2 w-full" placeholder="entrer le nom du plante" required>
+                <p id="plantDialogueNameError"></p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="my-2">
                     <label for="categorie" >Categorie *</label><br>
-                    <select id="categorie" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" required>
+                    <select id="plantDialogueCategorie" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" required>
                         <option value="">selecter une categorie</option>
                     </select>
+                    <p id="plantDialogueCategorieError"></p>
                 </div>
                 <div class="my-2">
-                    <label for="name" >Nom du plante *</label><br>
-                    <input type="text" class="border border-[#e2e8e0] p-2 rounded-lg  mt-2" placeholder="entrer le nom du plante" required>
+                    <label for="exposition" >Exposition du plante *</label><br>
+                    <input id="plantDialogueExposition" type="text" class="border border-[#e2e8e0] p-2 rounded-lg  mt-2" placeholder="entrer le nom du plante" required>
+                    <p id="plantDialogueExpositionError"></p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="my-2">
-                    <label for="categorie" >Quantité *</label><br>
-                    <input type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0" required>
+                    <label for="quantity" >Quantité *</label><br>
+                    <input id="plantDialogueQuantite" type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0" required>
+                    <p id="plantDialogueQuantiteError"></p>
                 </div>
                 <div class="my-2">
-                    <label for="name">Prix (DH) *</label><br>
-                    <input type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0.00" required>
+                    <label for="prix">Prix (DH) *</label><br>
+                    <input id="plantDialoguePrix" type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0.00" required>
+                    <p id="plantDialoguePrixError"></p>
                 </div>
             </div>
 
             <div class="my-2">
-                <label for="name">Enter l'image </label><br>
-                <input type="file" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full" required>
+                <label for="img">Enter l'image </label><br>
+                <input id="plantDialogueImg" type="file" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full" required>
+                <p id="plantDialogueImgError"></p>
             </div>
             <p class="text-[#65756B]">* champs obligatoires</p>
-            <button class="p-2 rounded bg-[#245C45] text-white cursor-pointer w-full mt-2">Ajouter</button>
+            <button id="btnAjouter" class="p-2 rounded bg-[#245C45] text-white cursor-pointer w-full mt-2">Ajouter</button>
         </form>
     </dialog>
 
 
-    <dialog class="modalSuppression m-auto p-8 rounded-lg">
+    <!-- <dialog class="modalSuppression m-auto p-8 rounded-lg">
         <div class="p-2 bg-[#FCECEA] w-fit text-[#245C45] rounded-lg"><i class="fa-solid fa-trash-can"></i></div>
         <h1 class="text-2xl font-semibold">Delete Ficus Elastica?</h1>
         <p class="my-2">This plant will be permanently removed from your inventory. This action cannot be undone.</p>
         <div class="grid grid-flow-row md:grid-flow-col md:justify-end gap-2">
             <button id="annulerSuppression" class=" btnSuppression p-2 rounded border border-[#E2E8E0] cursor-pointer">Annuler</button>
-            <button class="p-2 rounded bg-[#245C45] text-white cursor-pointer">Supprimer</button>
+            <button id="suppressionTrue" class="p-2 rounded bg-[#245C45] text-white cursor-pointer">Supprimer</button>
         </div>
-    </dialog>
+    </dialog> -->
 
 
 <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
-<script type="module" src="./js/inventaire.js"></script>
+<script type="module" src="./js/main.js"></script>
 </body>
 </html>
