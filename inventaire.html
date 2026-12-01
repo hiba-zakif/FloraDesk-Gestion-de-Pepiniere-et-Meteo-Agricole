@@ -85,9 +85,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="my-2">
                     <label for="categorie" >Categorie *</label><br>
-                    <select id="plantDialogueCategorie" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" required>
-                        <option value="">selecter une categorie</option>
-                    </select>
+                    <input id="plantDialogueCategorie" type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" required>
                     <p id="plantDialogueCategorieError"></p>
                 </div>
                 <div class="my-2">
@@ -100,19 +98,19 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="my-2">
                     <label for="quantity" >Quantité *</label><br>
-                    <input id="plantDialogueQuantite" type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0" required>
+                    <input id="plantDialogueQuantite" type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0" min="0"  required>
                     <p id="plantDialogueQuantiteError"></p>
                 </div>
                 <div class="my-2">
                     <label for="prix">Prix (DH) *</label><br>
-                    <input id="plantDialoguePrix" type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0.00" required>
+                    <input id="plantDialoguePrix" type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0.00" min="0" required>
                     <p id="plantDialoguePrixError"></p>
                 </div>
             </div>
 
             <div class="my-2">
                 <label for="img">Enter l'image </label><br>
-                <input id="plantDialogueImg" type="file" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full" required>
+                <input id="plantDialogueImg" type="file" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full">
                 <p id="plantDialogueImgError"></p>
             </div>
             <p class="text-[#65756B]">* champs obligatoires</p>

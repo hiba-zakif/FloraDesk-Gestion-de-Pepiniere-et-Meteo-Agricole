@@ -33,6 +33,46 @@ const plantDialogueImgError = document.querySelector("#plantDialogueImgError");
 
 function ValidationFormulaire(){
 
+    let validate = true;
+
+    if(!/^\w+$/.test(plantDialogueName.value.trim())){
+        plantDialogueNameError.textContent = "remplire le champ nom";
+        validate = false;
+    }else{
+        plantDialogueNameError.textContent = "";
+    }
+
+    if(!/^\w+$/.test(plantDialogueCategorie.value.trim())){
+        plantDialogueCategorieError.textContent = "remplire le champ catégorie";
+        validate = false;
+    }else{
+        plantDialogueCategorieError.textContent = "";
+    }
+
+    if(!/^\w+$/.test(plantDialogueExposition.value.trim())){
+        plantDialogueExpositionError.textContent = "remplire le champ exposition";
+        validate = false;
+    }else{
+        plantDialogueExpositionError.textContent = "";
+    }
+
+    if(! /^\d+$/.test(plantDialogueQuantite.value.trim())){
+        plantDialogueQuantiteError.textContent = "remplire le champ quantité";
+        validate = false;
+    }else{
+        plantDialogueQuantiteError.textContent = "";
+    }
+
+    if(!/^[0-9]+$/.test(plantDialoguePrix.value.trim())){
+        plantDialoguePrixError.textContent = "remplire le champ prix avec une valeur positif";
+        validate = false;
+    }else{
+        plantDialoguePrixError.textContent = "";
+
+    }
+
+    return validate;
+    
 }
 
 
@@ -81,8 +121,27 @@ closeModalAjouter.addEventListener("click", (() => {
 
 
 
-btnAjouter.addEventListener("click",()=>{
-    ValidationFormulaire()
+btnAjouter.addEventListener("click",(e)=>{
+    e.preventDefault();
+    const validation = ValidationFormulaire();
+    if(!validation){
+        return
+    }
+    const plante = {
+        id : crypto.randomUUID(),
+        name : plantDialogueName.value,
+        category : plantDialogueCategorie.value,
+        exposition : plantDialogueExposition.value,
+        quantity : plantDialogueQuantite.value,
+        price : plantDialoguePrix.value ,
+        image : plantDialogueImg.value
+    }
+    console.log(plante);
+    plantes.unshift(plante);
+    afficherPlantes(plantes);
+    modalAjoute.close();
+    
+    
 })
 
 
