@@ -29,16 +29,20 @@
             <button id="afficherModalAjouter" class="bg-[#245C45] text-white p-2 rounded-lg">ajouter une plante</button>
         </div>
 
-       <form id="FiltreRechercheTri" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+       <form id="FiltreRechercheTri" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
            <input id="chercher" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" type="text" placeholder="Search by name or scientific name…">
            <select id="catégorie" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
             <option value="">toutes les catégories</option>
            </select>
            <select id="trie" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
+            <option value="">choisir le mode de trie</option>
             <option value="nom">nom</option>
-            <option value="prix">prix</option>
-            <option value="quatité">quantité</option>
+            <option value="prixCroi">prix (croissant)</option>
+            <option value="prixDec">prix (decroissant)</option>
+            <option value="quantitéCroi">quantité (croissant)</option>
+            <option value="quantitéDec">quantité (decroissant)</option>
            </select>
+           <button id="reset" type="reset" class="p-2 border border-[#245C45] text-[#245C45] rounded-lg">reinistialiser</button>
         </form>
 
         <div id="listePlantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -67,31 +71,31 @@
     </section>
 
 
-    <dialog class="modalAjoute m-auto p-8 rounded-lg">
-        <div class="flex justify-between items-center">
+    <dialog class="modalAjoute m-auto p-8 rounded-lg ">
+        <div class="flex justify-between items-center"> 
             <div>
                 <h2 id="titreDialogue" class="font-bold text-2xl text-[#1C3328]">Ajouter une nouvelle plante</h2>
                 <p class="text-sm text-[#65756B]"><span class="descDialogue">Un nouvel ajout</span> à ta collection grandissante.</p>
             </div>
             <button id="closeModalAjouter" class="cursor-pointer">&#x2715;</button>
         </div>
-        <form action="" class="mt-4 bg-white">
+        <form id="formdialogue" action="" class="mt-4 bg-white">
             <div class="my-2">
                 <label for="name" >Nom du plante *</label><br>
                 <input id="plantDialogueName" type="text" class="p-2  rounded-lg border border-[#e2e8e0]  mt-2 w-full" placeholder="entrer le nom du plante" required>
-                <p id="plantDialogueNameError"></p>
+                <p id="plantDialogueNameError" class="text-red"></p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="my-2">
                     <label for="categorie" >Categorie *</label><br>
                     <input id="plantDialogueCategorie" type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" required>
-                    <p id="plantDialogueCategorieError"></p>
+                    <p id="plantDialogueCategorieError" class="text-red"></p>
                 </div>
                 <div class="my-2">
                     <label for="exposition" >Exposition du plante *</label><br>
                     <input id="plantDialogueExposition" type="text" class="border border-[#e2e8e0] p-2 rounded-lg  mt-2" placeholder="entrer le nom du plante" required>
-                    <p id="plantDialogueExpositionError"></p>
+                    <p id="plantDialogueExpositionError" class="text-red"></p>
                 </div>
             </div>
 
@@ -99,12 +103,12 @@
                 <div class="my-2">
                     <label for="quantity" >Quantité *</label><br>
                     <input id="plantDialogueQuantite" type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0" min="0"  required>
-                    <p id="plantDialogueQuantiteError"></p>
+                    <p id="plantDialogueQuantiteError" class="text-red"></p>
                 </div>
                 <div class="my-2">
                     <label for="prix">Prix (DH) *</label><br>
                     <input id="plantDialoguePrix" type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0.00" min="0" required>
-                    <p id="plantDialoguePrixError"></p>
+                    <p id="plantDialoguePrixError" class="text-red"></p>
                 </div>
             </div>
 
