@@ -70,8 +70,8 @@
     <dialog class="modalAjoute m-auto p-8 rounded-lg">
         <div class="flex justify-between items-center">
             <div>
-                <h2 class="font-bold text-2xl text-[#1C3328]">Ajouter une nouvelle plante</h2>
-                <p class="text-sm text-[#65756B]">Un nouvel ajout à ta collection grandissante.</p>
+                <h2 id="titreDialogue" class="font-bold text-2xl text-[#1C3328]">Ajouter une nouvelle plante</h2>
+                <p class="text-sm text-[#65756B]"><span class="descDialogue">Un nouvel ajout</span> à ta collection grandissante.</p>
             </div>
             <button id="closeModalAjouter" class="cursor-pointer">&#x2715;</button>
         </div>
@@ -109,12 +109,12 @@
             </div>
 
             <div class="my-2">
-                <label for="img">Enter l'image </label><br>
-                <input id="plantDialogueImg" type="file" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full">
+                <label for="img">Enter l'url de l'image </label><br>
+                <input id="plantDialogueImg" type="text" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full">
                 <p id="plantDialogueImgError"></p>
             </div>
             <p class="text-[#65756B]">* champs obligatoires</p>
-            <button id="btnAjouter" class="p-2 rounded bg-[#245C45] text-white cursor-pointer w-full mt-2">Ajouter</button>
+            <button id="ajoutModif" class="p-2 rounded bg-[#245C45] text-white cursor-pointer w-full mt-2">Ajouter</button>
         </form>
     </dialog>
 

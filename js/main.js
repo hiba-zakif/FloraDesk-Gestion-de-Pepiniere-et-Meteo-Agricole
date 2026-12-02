@@ -1,4 +1,5 @@
 let plantes = [];
+let editID = null;
 
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("nav");
@@ -13,7 +14,7 @@ const suppressionTrue = document.querySelector("#suppressionTrue");
 
 const listePlantes = document.querySelector("#listePlantes");
 
-const btnAjouter = document.querySelector("#btnAjouter");
+const ajoutModif = document.querySelector("#ajoutModif");
 
 const plantDialogueName = document.querySelector("#plantDialogueName");
 const plantDialogueCategorie = document.querySelector("#plantDialogueCategorie");
@@ -30,50 +31,10 @@ const plantDialoguePrixError = document.querySelector("#plantDialoguePrixError")
 const plantDialogueImgError = document.querySelector("#plantDialogueImgError");
 
 
+const titreDialogue = document.querySelector("#titreDialogue");
+const descDialogue = document.querySelector(".descDialogue");
 
-function ValidationFormulaire(){
 
-    let validate = true;
-
-    if(!/^\w+$/.test(plantDialogueName.value.trim())){
-        plantDialogueNameError.textContent = "remplire le champ nom";
-        validate = false;
-    }else{
-        plantDialogueNameError.textContent = "";
-    }
-
-    if(!/^\w+$/.test(plantDialogueCategorie.value.trim())){
-        plantDialogueCategorieError.textContent = "remplire le champ catégorie";
-        validate = false;
-    }else{
-        plantDialogueCategorieError.textContent = "";
-    }
-
-    if(!/^\w+$/.test(plantDialogueExposition.value.trim())){
-        plantDialogueExpositionError.textContent = "remplire le champ exposition";
-        validate = false;
-    }else{
-        plantDialogueExpositionError.textContent = "";
-    }
-
-    if(! /^\d+$/.test(plantDialogueQuantite.value.trim())){
-        plantDialogueQuantiteError.textContent = "remplire le champ quantité";
-        validate = false;
-    }else{
-        plantDialogueQuantiteError.textContent = "";
-    }
-
-    if(!/^[0-9]+$/.test(plantDialoguePrix.value.trim())){
-        plantDialoguePrixError.textContent = "remplire le champ prix avec une valeur positif";
-        validate = false;
-    }else{
-        plantDialoguePrixError.textContent = "";
-
-    }
-
-    return validate;
-    
-}
 
 
 
@@ -121,28 +82,15 @@ closeModalAjouter.addEventListener("click", (() => {
 
 
 
-btnAjouter.addEventListener("click",(e)=>{
+ajoutModif.addEventListener("click",(e)=>{
     e.preventDefault();
-    const validation = ValidationFormulaire();
-    if(!validation){
-        return
+    if(editID == null){
+        ajouterPlante();
+    }else{
+        modification();
     }
-    const plante = {
-        id : crypto.randomUUID(),
-        name : plantDialogueName.value,
-        category : plantDialogueCategorie.value,
-        exposition : plantDialogueExposition.value,
-        quantity : plantDialogueQuantite.value,
-        price : plantDialoguePrix.value ,
-        image : plantDialogueImg.value
-    }
-    console.log(plante);
-    plantes.unshift(plante);
-    afficherPlantes(plantes);
-    modalAjoute.close();
-    
-    
 })
+
 
 
 async function fetcherData(){
@@ -258,6 +206,10 @@ function afficherPlantes(plantes){
                 afficherPlantes(plantes);
             }
         })
+
+        btnModifier.addEventListener("click" , ()=>{
+            edit(plante.id);
+        })
     });
    
 
@@ -266,6 +218,118 @@ function afficherPlantes(plantes){
 }
 
 
+function ValidationFormulaire(){
+
+    let validate = true;
+
+    if(!/^\w+$/.test(plantDialogueName.value.trim())){
+        plantDialogueNameError.textContent = "remplire le champ nom";
+        validate = false;
+    }else{
+        plantDialogueNameError.textContent = "";
+    }
+
+    if(!/^\w+$/.test(plantDialogueCategorie.value.trim())){
+        plantDialogueCategorieError.textContent = "remplire le champ catégorie";
+        validate = false;
+    }else{
+        plantDialogueCategorieError.textContent = "";
+    }
+
+    if(!/^\w+$/.test(plantDialogueExposition.value.trim())){
+        plantDialogueExpositionError.textContent = "remplire le champ exposition";
+        validate = false;
+    }else{
+        plantDialogueExpositionError.textContent = "";
+    }
+
+    if(! /^\d+$/.test(plantDialogueQuantite.value.trim())){
+        plantDialogueQuantiteError.textContent = "remplire le champ quantité";
+        validate = false;
+    }else{
+        plantDialogueQuantiteError.textContent = "";
+    }
+
+    if(!/^[0-9]+.?[0-9]*$/.test(plantDialoguePrix.value.trim())){
+        plantDialoguePrixError.textContent = "remplire le champ prix avec une valeur positif";
+        validate = false;
+    }else{
+        plantDialoguePrixError.textContent = "";
+
+    }
+
+    return validate;
+    
+}
+
+function ajouterPlante(){
+     const validation = ValidationFormulaire();
+        if(!validation){
+            return
+        }
+
+        const plante = {
+            id : crypto.randomUUID(),
+            name : plantDialogueName.value,
+            category : plantDialogueCategorie.value,
+            exposition : plantDialogueExposition.value,
+            quantity : plantDialogueQuantite.value,
+            price : plantDialoguePrix.value ,
+            image : plantDialogueImg.value
+        }
+        plantes.unshift(plante);
+        afficherPlantes(plantes);
+        modalAjoute.close();
+}
+
+function edit(id){
+    
+    const plante = plantes.find((e)=>e.id == id);
+    // console.log(plante);
+    
+    if(plante == undefined){
+        return alert("element non trouvé");
+    }
+
+    editID = id;
+
+    modalAjoute.showModal();
+    ajoutModif.textContent = "modifier";
+    titreDialogue.textContent = `Modifier ${plante.name}`;
+    descDialogue.textContent = "Une modification"
+
+     plantDialogueName.value = plante.name;
+     plantDialogueCategorie.value = plante.category;
+     plantDialogueExposition.value = plante.exposition;
+     plantDialogueQuantite.value = plante.quantity;
+     plantDialoguePrix.value = plante.price;
+     plantDialogueImg.value = plante.image;
+}
+
+function modification(){
+    const planteExist = plantes.find((plante)=>plante.id == editID);
+    
+    if(planteExist == undefined){
+        console.log("plante non trouvé");   
+        return     
+    }
+
+    planteExist.id = editID;
+    planteExist.name = plantDialogueName.value;
+    planteExist.category = plantDialogueCategorie.value;
+    planteExist.exposition = plantDialogueExposition.value;
+    planteExist.quantity = plantDialogueQuantite.value;
+    planteExist.price = plantDialoguePrix.value ;
+    planteExist.image = plantDialogueImg.value;
+
+    afficherPlantes(plantes);
+    
+    modalAjoute.close();
+
+
+        
+    
+}
 
 
 // category
