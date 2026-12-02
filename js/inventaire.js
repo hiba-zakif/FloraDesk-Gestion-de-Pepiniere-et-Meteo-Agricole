@@ -192,6 +192,9 @@ async function loadData(){
         option.textContent = categorie;
     })
     
+    console.log(plantes);
+    
+
 }
 
 loadData();
@@ -327,7 +330,10 @@ function ValidationFormulaire(){
         plantDialogueQuantiteError.textContent = "";
     }
 
-    if(!/^[0-9]+.?[0-9]*$/.test(plantDialoguePrix.value.trim())){
+    // console.log(plantDialoguePrix.value.trim() == 0);
+    
+
+    if(!/^[0-9]+.?[0-9]*$/.test(plantDialoguePrix.value.trim()) || plantDialoguePrix.value.trim() == 0){
         plantDialoguePrixError.textContent = "remplire le champ prix avec une valeur positif";
         validate = false;
     }else{
