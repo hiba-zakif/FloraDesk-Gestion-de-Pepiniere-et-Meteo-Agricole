@@ -175,7 +175,18 @@ async function fetcherData(){
 }
 
 async function loadData(){
-    plantes = await fetcherData();
+    
+
+    
+    
+    
+    if(!localStorage.getItem("plantes")){
+        const data = await fetcherData();
+        localStorage.setItem("plantes",JSON.stringify(data));
+    }
+
+    plantes = JSON.parse(localStorage.getItem("plantes"));
+    
     
     afficherPlantes(plantes);
 
@@ -191,8 +202,6 @@ async function loadData(){
         option.setAttribute("value",categorie);
         option.textContent = categorie;
     })
-    
-    console.log(plantes);
     
 
 }
@@ -283,7 +292,8 @@ function afficherPlantes(plantes){
                 console.log("i");
                 return
             }else{
-                plantes = plantes.filter((e)=>e.id != plante.id)
+                plantes = plantes.filter((e)=>e.id != plante.id);
+                localStorage.setItem("plantes",JSON.stringify(plantes));
                 afficherPlantes(plantes);
             }
         })
@@ -398,14 +408,16 @@ function modification(){
         console.log("plante non trouvé");   
         return     
     }
-
-    planteExist.id = editID;
     planteExist.name = plantDialogueName.value;
     planteExist.category = plantDialogueCategorie.value;
     planteExist.exposition = plantDialogueExposition.value;
     planteExist.quantity = plantDialogueQuantite.value;
     planteExist.price = plantDialoguePrix.value ;
     planteExist.image = plantDialogueImg.value;
+
+    localStorage.setItem("plantes",JSON.stringify(plantes));
+    
+    
 
     afficherPlantes(plantes);
     

@@ -44,21 +44,30 @@ async function fetcherData(){
 }
 
 async function loadData(){
-    plantes = await fetcherData();
     
-    let temp_sum = 0
-    const totalRef = plantes.reduce((somme , plante)=> mn(plante) , 0);
-    function mn(plante){
-        if(plante.quantity == 0){
-            return
-        }
-        return temp_sum++;
+    if(!localStorage.getItem("plantes")){
+        const data = await fetcherData();
+        localStorage.setItem("plantes", JSON.stringify(data));
     }
+
+
+    plantes = JSON.parse(localStorage.getItem("plantes"));
+
+    
+
+
+
+    const totalRef = plantes.filter(plante=>plante.quantity != 0).length ;
+    
+   
+
     
     el_totalRef.textContent = totalRef;
 
-    const quantitéGlobal = plantes.reduce((somme , plante)=> somme + plante.quantity , 0);
+    const quantitéGlobal = plantes.reduce((somme , plante)=> somme + Number(plante.quantity) , 0);
     el_quantitéGlobal.textContent = quantitéGlobal;
+    console.log(quantitéGlobal);
+    
 
     const valeurFin = plantes.reduce((somme , plante)=> somme + (plante.quantity * plante.price) , 0);
     el_valeurFin.textContent = `${valeurFin} DH`;
