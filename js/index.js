@@ -105,46 +105,56 @@ async function fetcherVille(){
 let isSelected;
 
 updateWeather.addEventListener("click",async ()=>{
-    loading.classList.remove("hidden");
+   try {
+        loading.classList.remove("hidden");
 
-    const villes = await fetcherVille();
-    const meteo = await fetcherMeteo(villes[0].latitude , villes[0].longitude);
+        const villes = await fetcherVille();
+        if (!villes.ok){
+            gestionErreur(villes);
+         }
+        const meteo = await fetcherMeteo(villes[0].latitude , villes[0].longitude);
+        if (!meteo.ok){
+            gestionErreur(meteo);
+         }
 
-    loading.classList.add("hidden");
+        loading.classList.add("hidden");
 
 
-    villePays.textContent = `${villes[0].name}, ${villes[0].country}`;
-    temperature.textContent = `${meteo.current.temperature_2m}°C`
-    console.log(meteo.current);
-    wind.textContent = `${meteo.current.wind_speed_10m}`;
-    precipitation.textContent = `${meteo.current.precipitation}`;
+        villePays.textContent = `${villes[0].name}, ${villes[0].country}`;
+        temperature.textContent = `${meteo.current.temperature_2m}°C`
+        console.log(meteo.current);
+        wind.textContent = `${meteo.current.wind_speed_10m}`;
+        precipitation.textContent = `${meteo.current.precipitation}`;
 
-    const objMeteo = {
-        name : villes[0].name,
-        country : villes[0].country,
-        temperature_2m : meteo.current.temperature_2m,
-        wind_speed_10m : meteo.current.wind_speed_10m,
-        precipitation : meteo.current.precipitation
-    }
+        const objMeteo = {
+            name : villes[0].name,
+            country : villes[0].country,
+            temperature_2m : meteo.current.temperature_2m,
+            wind_speed_10m : meteo.current.wind_speed_10m,
+            precipitation : meteo.current.precipitation
+        }
 
-    localStorage.setItem("meteo",JSON.stringify(objMeteo));
+        localStorage.setItem("meteo",JSON.stringify(objMeteo));
+        
+
+        let titre;
+        let desc;
+        if(meteo.current.temperature_2m >= 32){
+            titre = "Alerte de fortes chaleurs";
+            desc = "Des températures élevées ont été détectées. Surveillez l'humidité du sol et assurez une irrigation adéquate afin de prévenir le stress hydrique des palmiers.";
+        }else if(meteo.current.precipitaion >= 2){
+            titre = "Précipitations détectées";
+            desc = "Des précipitations sont prévues ou ont été détectées. Vérifiez l'humidité du sol et ajustez l'irrigation afin d'éviter un excès d'eau.";
+        }else if(meteo.current.temperature_2m < 32){
+            titre = "Conditions météorologiques favorables";
+            desc = "Les conditions météorologiques sont favorables à l'entretien de la palmeraie. Profitez de ce temps agréable pour inspecter les palmiers et effectuer les travaux agricoles habituels.";
+        }
+
+        titreConseil.textContent = titre
+        descConseil.textContent = desc;
+   } catch (error) {
     
-
-    let titre;
-    let desc;
-    if(meteo.current.temperature_2m >= 32){
-        titre = "Alerte de fortes chaleurs";
-        desc = "Des températures élevées ont été détectées. Surveillez l'humidité du sol et assurez une irrigation adéquate afin de prévenir le stress hydrique des palmiers.";
-    }else if(meteo.current.precipitaion >= 2){
-        titre = "Précipitations détectées";
-        desc = "Des précipitations sont prévues ou ont été détectées. Vérifiez l'humidité du sol et ajustez l'irrigation afin d'éviter un excès d'eau.";
-    }else if(meteo.current.temperature_2m < 32){
-        titre = "Conditions météorologiques favorables";
-        desc = "Les conditions météorologiques sont favorables à l'entretien de la palmeraie. Profitez de ce temps agréable pour inspecter les palmiers et effectuer les travaux agricoles habituels.";
-    }
-
-    titreConseil.textContent = titre
-    descConseil.textContent = desc;
+   }
 
     
 })
@@ -155,7 +165,6 @@ async function fetcherMeteo(latitude , longitude) {
         
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`);
         if(!response.ok){
-            throw new Error("response failed");
             gestionErreur(response);
         }
         
