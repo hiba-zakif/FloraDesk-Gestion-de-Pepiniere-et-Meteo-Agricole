@@ -9,7 +9,7 @@
 </head>
 <body class="bg-[#F6F7F2] ">
     
-      <header class="bg-[#245C45] text-white p-8 w-full flex items-center justify-between">
+    <header class="bg-[#245C45] text-white p-8 w-full flex items-center justify-between">
         <h2 class="mx-12 font-bold text-2xl">FloraDesk</h2>
         <div >
             <div id="menu" class="md:hidden"><i class="fa-solid fa-bars"></i></div>
@@ -46,33 +46,35 @@
         </div>
         </section>
         
-        <section class="h-fit grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 text-[#245C45] items-center justify-items-center gap-2 bg-[#EAF0E2] p-4 rounded-lg">
+        <section class="h-fit grid grid-cols-1 md:grid-cols-2 text-[#245C45] items-center justify-items-center gap-2 bg-[#EAF0E2] p-4 rounded-lg">
             <div>
-                <p class="font-semibold"> <i class="fa-solid fa-location-dot"></i>&nbsp; Marrakech,Morocco</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-center m-8">
-                    <i class="fa-solid fa-cloud-sun fa-3x"></i>
-                    <p class="text-5xl">24°</p>
-                    <div>
-                        <p class="font-semibold text-[#1C3328]">Mostly sunny</p>
-                        <p class="text-[#65756B]">H:27° / L/ 16°</p>
-                    </div>
+                <p id="villePays" class="font-semibold"> <i class="fa-solid fa-location-dot"></i> Marrakech,Morocco</p>
+                <div class="grid  items-center m-8 ">
+                    <p id="temperature" class="text-5xl">24°C</p>
                 </div>
-                <p class="text-[#65756B]">Tuesday, 20 May · Updated 5 min ago</p>
             </div>
             <div >
-                <p><i class="fa-solid fa-wind"></i>&nbsp; Wind <span class="font-semibold text-[#1C3328]">12 km/h</span></p>
-                <p><i class="fa-solid fa-droplet"></i>&nbsp; Precipitation <span class="font-semibold text-[#1C3328]">10%</span></p>
+                <p><i class="fa-solid fa-wind"></i>&nbsp; Wind <span id="wind" class="font-semibold text-[#1C3328]">12</span> km/h</p>
+                <p><i class="fa-solid fa-droplet"></i>&nbsp; Precipitation <span id="Precipitation" class="font-semibold text-[#1C3328]">10</span>%</p>
             </div>
             <div class="bg-[#F8FAF4] p-6 rounded-lg">
-                <h3 class="font-semibold"><i class="fa-solid fa-droplet"></i>&nbsp; A good day to water</h3>
-                <p class="text-[#65756B]">Water outdoor plants early this morning. Check the soil before watering your indoor collection.</p>
+                <h3 id="titreConseil" class="font-semibold"><i class="fa-solid fa-droplet"></i>&nbsp; A good day to water</h3>
+                <p id="descConseil" class="text-[#65756B]">Water outdoor plants early this morning. Check the soil before watering your indoor collection.</p>
             </div>
-            <div class="grid gap-2 md:grid-cols-3">
-                <input type="text" id="city" class="bg-white p-2 rounded-lg col-span-2" placeholder="Marrakech, Morocco">
-                <button class="bg-white text-black p-2 rounded-lg">update weather</button>
+            <div class="grid gap-4 md:grid-cols-2">
+                <div id="InputSelect my-2">
+                    <input id="chercheVille" list="listeOptions" type="text" id="city" class="bg-white p-2 rounded-lg col-span-2" placeholder="Marrakech, Morocco">
+                    <datalist id="listeOptions"></datalist>
+                    <p id="erreurchercherville"></p>
+                </div>
+                <button id="updateWeather" class="bg-white text-black p-2 rounded-lg">update weather</button>
             </div>
         </section>
     </main>
+
+    <footer class="flex justify-center text-[#245C45]">
+        © 2026 FloraDesk. All rights reserved.
+    </footer>
 
 
 <script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
