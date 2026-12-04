@@ -13,6 +13,8 @@ const wind = document.querySelector(`#wind`);
 const precipitation = document.querySelector("#Precipitation");
 const titreConseil = document.querySelector("#titreConseil");
 const descConseil = document.querySelector("#descConseil");
+const loading = document.querySelector(".loading");
+const loadingStatistique = document.querySelector(".loadingStatistique");
 let plantes = [];
 
 
@@ -41,9 +43,10 @@ async function fetcherData(){
         const response = await fetch("js/plants.json");
 
         if(!response.ok){
-            throw new Error(response.status)
+            gestionErreur(response);
         }
 
+        
         const data = await response.json();
         
         return data.plants  
@@ -54,7 +57,6 @@ async function fetcherData(){
 }
 
 async function loadData(){
-    
     if(!localStorage.getItem("plantes")){
         const data = await fetcherData();
         localStorage.setItem("plantes", JSON.stringify(data));
@@ -63,14 +65,14 @@ async function loadData(){
 
     plantes = JSON.parse(localStorage.getItem("plantes"));
 
-    
+    statistique()
+}
 
+loadData();
+function statistique(){
 
-
+    loadingStatistique.classList.remove("hidden");
     const totalRef = plantes.filter(plante=>plante.quantity != 0).length ;
-    
-   
-
     
     el_totalRef.textContent = totalRef;
 
@@ -79,40 +81,44 @@ async function loadData(){
     console.log(quantitéGlobal);
     
 
-    const valeurFin = plantes.reduce((somme , plante)=> somme + (plante.quantity * plante.price) , 0);
-    el_valeurFin.textContent = `${valeurFin} DH`;
-    
-    
-    
+    const valeurFinance = plantes.reduce((somme , plante)=> somme + (plante.quantity * plante.price) , 0);
+    el_valeurFin.textContent = `${valeurFinance} DH`;
 
+    loadingStatistique.classList.add("hidden");
+    
 }
-
-loadData();
 
 async function fetcherVille(){
    try {
          const response = await fetch(`https://customer-geocoding-api.open-meteo.com/v1/search?apikey=&name=${chercheVille.value}&count=10&language=en&format=json`);
          if (!response.ok){
-            throw new Error('Failed to fetch customer-geocoding');
+            gestionErreur(response);
          } 
+        
         const data = await response.json();        
         return data.results;
    } catch (error) {
         console.log(error);
-        
    }
 }
 
 let isSelected;
 
 updateWeather.addEventListener("click",async ()=>{
+    loading.classList.remove("hidden");
+
     const villes = await fetcherVille();
     const meteo = await fetcherMeteo(villes[0].latitude , villes[0].longitude);
+
+    loading.classList.add("hidden");
+
+
     villePays.textContent = `${villes[0].name}, ${villes[0].country}`;
     temperature.textContent = `${meteo.current.temperature_2m}°C`
     console.log(meteo.current);
     wind.textContent = `${meteo.current.wind_speed_10m}`;
     precipitation.textContent = `${meteo.current.precipitation}`;
+
     const objMeteo = {
         name : villes[0].name,
         country : villes[0].country,
@@ -120,8 +126,10 @@ updateWeather.addEventListener("click",async ()=>{
         wind_speed_10m : meteo.current.wind_speed_10m,
         precipitation : meteo.current.precipitation
     }
+
     localStorage.setItem("meteo",JSON.stringify(objMeteo));
     
+
     let titre;
     let desc;
     if(meteo.current.temperature_2m >= 32){
@@ -148,7 +156,9 @@ async function fetcherMeteo(latitude , longitude) {
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`);
         if(!response.ok){
             throw new Error("response failed");
+            gestionErreur(response);
         }
+        
         const data = await response.json();
         
         
@@ -183,7 +193,7 @@ if(localStorage.getItem("meteo")){
     const meteo = JSON.parse(localStorage.getItem("meteo"));
     villePays.textContent = `${meteo.name}, ${meteo.country}`;
     temperature.textContent = `${meteo.temperature_2m}°C`
-    console.log(meteo.current);
+    // console.log(meteo.current);
     wind.textContent = `${meteo.wind_speed_10m}`;
     precipitation.textContent = `${meteo.precipitation}`;
 
@@ -202,4 +212,23 @@ if(localStorage.getItem("meteo")){
 
     titreConseil.textContent = titre
     descConseil.textContent = desc;
+}
+
+function gestionErreur(response) {
+    if (response.status === 400) {
+        throw new Error("Les informations saisies sont incorrectes. Veuillez vérifier les champs et réessayer.");
+    }
+
+    if (response.status === 404) {
+        throw new Error("L'élément demandé est introuvable. Il a peut-être été supprimé ou n'existe pas.");
+    }
+
+    if (response.status === 409) {
+        throw new Error("Cette plante existe déjà. Veuillez vérifier votre liste.");
+    }
+
+    if (response.status === 500) {
+        throw new Error("Une erreur est survenue sur notre serveur. Veuillez réessayer plus tard.");
+    }
+
 }

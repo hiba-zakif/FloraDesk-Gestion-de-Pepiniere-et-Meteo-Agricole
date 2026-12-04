@@ -5,6 +5,8 @@ let editID = null;
 const menu = document.querySelector("#menu");
 const nav = document.querySelector("nav");
 
+const section = document.querySelector("section");
+
 const modalAjoute = document.querySelector(".modalAjoute");
 const modalSuppression = document.querySelector(".modalSuppression");
 const afficherModalAjouter = document.querySelector("#afficherModalAjouter");
@@ -42,6 +44,8 @@ const chercher = document.querySelector("#chercher");
 const filtrerCatégorie = document.querySelector("#catégorie");
 const trie = document.querySelector('#trie');
 const btnReset = document.querySelector("#reset");
+
+const loading = document.querySelector(".loading")
 
 
 
@@ -159,6 +163,7 @@ btnReset.addEventListener("click",(e)=>{
 
 async function fetcherData(){
     try{
+        
         const response = await fetch("js/plants.json");
 
         if(!response.ok){
@@ -179,7 +184,7 @@ async function loadData(){
 
     
     
-    
+    loading.classList.remove("hidden");
     if(!localStorage.getItem("plantes")){
         const data = await fetcherData();
         localStorage.setItem("plantes",JSON.stringify(data));
@@ -187,7 +192,7 @@ async function loadData(){
 
     plantes = JSON.parse(localStorage.getItem("plantes"));
     
-    
+    loading.classList.add("hidden");
     afficherPlantes(plantes);
 
     plantes.forEach(plante => {
@@ -295,6 +300,12 @@ function afficherPlantes(plantes){
                 plantes = plantes.filter((e)=>e.id != plante.id);
                 localStorage.setItem("plantes",JSON.stringify(plantes));
                 afficherPlantes(plantes);
+                const p = document.createElement("p");
+                section.prepend(p);
+                p.textContent = "plante supprimer avec succée";
+                p.className = "p- p-4 text-[#155724] bg-[#D4EDDA] rounded-lg my-2";
+
+                setTimeout(()=>{p.remove()},1200);
             }
         })
 
@@ -371,9 +382,17 @@ function ajouterPlante(){
             image : plantDialogueImg.value
         }
         plantes.unshift(plante);
+        localStorage.setItem("plantes",JSON.stringify(plantes))
         afficherPlantes(plantes);
         modalAjoute.close();
         formdialogue.reset();
+
+        const p = document.createElement("p");
+        section.prepend(p);
+        p.textContent = "plante ajouter avec succée";
+        p.className = "p- p-4 text-[#155724] bg-[#D4EDDA] rounded-lg my-2";
+
+        setTimeout(()=>{p.remove()},2000);
 
 }
 
@@ -424,6 +443,13 @@ function modification(){
     modalAjoute.close();
     formdialogue.reset();
     editID = null;   
+
+    const p = document.createElement("p");
+    section.prepend(p);
+    p.textContent = "plante modifié avec succée";
+    p.className = "p- p-4 text-[#155724] bg-[#D4EDDA] rounded-lg my-2";
+
+    setTimeout(()=>{p.remove()},2000);
 }
 
 function chercherNom(plantes){
