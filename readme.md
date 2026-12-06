@@ -138,7 +138,7 @@ Le board Jira utilise quatre statuts :
 - **Terminé :** tâches finalisées.
 
 ### Tâches principales
-![la liste des taches](./assets/jira.png)
+![la liste des taches](./assets/img/jira.png)
 
 ## 🌍 API utilisée
 
