@@ -103,13 +103,13 @@ FloraDesk/
 ### 1. Cloner le projet
 
 ```bash
-git clone https://github.com/USERNAME/FloraDesk.git
+git clone https://github.com/hiba-zakif/FloraDesk-Gestion-de-Pepiniere-et-Meteo-Agricole.git
 ```
 
 ### 2. Accéder au dossier
 
 ```bash
-cd FloraDesk
+cd FloraDesk-Gestion-de-Pepiniere-et-Meteo-Agricole
 ```
 
 ### 3. Ouvrir le projet
@@ -123,6 +123,22 @@ Utiliser l'extension Live Server :
 - Ouvrir le fichier `index.html`.
 - Cliquer sur "Open with Live Server".
 - L'application s'ouvrira automatiquement dans le navigateur.
+
+## 📊 Gestion du projet avec Jira
+
+Le développement de SérieScope est organisé avec Jira afin de planifier les tâches et de suivre leur progression.
+
+### Organisation Kanban
+
+Le board Jira utilise quatre statuts :
+
+- **À faire :** tâches à réaliser.
+- **En cours :** tâches en développement.
+- **En revue :** tâches en attente de vérification.
+- **Terminé :** tâches finalisées.
+
+### Tâches principales
+![la liste des taches](./assets/jira.png)
 
 ## 🌍 API utilisée
 
@@ -144,6 +160,12 @@ Ajoutez ici les captures d'écran de votre application.
 
 ### Inventaire des plantes
 ![Inventory](assets/images/image5.png)
+
+## 🔗 Liens du projet
+
+- 🐙 **Repository GitHub :** [Voir le code source](https://github.com/hiba-zakif/FloraDesk-Gestion-de-Pepiniere-et-Meteo-Agricole.git)
+- 🌐 **Live Demo :**[voir live demo](https://hiba-zakif.github.io/FloraDesk-Gestion-de-Pepiniere-et-Meteo-Agricole/).
+- 📊 **Board Jira :** [voir jira](https://zakifhiba.atlassian.net/jira/software/projects/FGDPMA/boards/38?filter=&groupBy=none&atlOrigin=eyJpIjoiOWMyZjc4NDEyMWY0NGIwMTg2M2YzM2E4ZDA1ZjU5NGYiLCJwIjoiaiJ9).
 
 ## 🚀 Améliorations futures
 
