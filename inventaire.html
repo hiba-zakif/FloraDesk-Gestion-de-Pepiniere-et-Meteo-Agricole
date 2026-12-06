@@ -10,9 +10,9 @@
 <body class="bg-[#F6F7F2]">
     
     <header class="bg-[#245C45] text-white p-8 w-full flex items-center justify-between">
-        <h2 class="mx-12 font-bold text-2xl">FloraDesk</h2>
-        <div >
-            <div id="menu" class="md:hidden"><i class="fa-solid fa-bars"></i></div>
+        <h2 aria-label="nom de site" class="mx-12 font-bold text-2xl">FloraDesk</h2>
+        <div aria-label="menu">
+            <div id="menu" aria-label="button menu" class="md:hidden"><i class="fa-solid fa-bars"></i></div>
             <nav class="hidden md:block">
                 <ul class=" md:flex gap-6 mr-12 ">
                     <li class="bg-[#3D705A] p-2 md:rounded-lg"><a href="./index.html">Dashboard</a></li>
@@ -30,11 +30,11 @@
         </div>
 
        <form id="FiltreRechercheTri" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-           <input id="chercher" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" type="text" placeholder="Search by name or scientific name…">
-           <select id="catégorie" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
+           <input id="chercher" aria-label="chercher par nom" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" type="text" placeholder="Search by name or scientific name…">
+           <select id="catégorie" aria-label="filtrer par catégorie" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
             <option value="">toutes les catégories</option>
            </select>
-           <select id="trie" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
+           <select id="trie" aria-label="trier par nom prix croissant prix decroissant quatité croissant quantité decroissant" class="bg-[#FFFFFF] border-[#E2E8E0] rounded-lg p-2" value="">
             <option value="">choisir le mode de trie</option>
             <option value="nom">nom</option>
             <option value="prixCroi">prix (croissant)</option>
@@ -45,7 +45,7 @@
            <button id="reset" type="reset" class="p-2 border border-[#245C45] text-[#245C45] rounded-lg">reinistialiser</button>
         </form>
        
-        <div id="listePlantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div id="listePlantes" aria-label="liste des plantes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
              <svg class="loading hidden" width="200" height="100" fill="hsl(228, 97%, 42%)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity=".25"/><path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12" repeatCount="indefinite"/></path></svg>
        </div>
     </section>
@@ -57,24 +57,24 @@
                 <h2 id="titreDialogue" class="font-bold text-2xl text-[#1C3328]">Ajouter une nouvelle plante</h2>
                 <p class="text-sm text-[#65756B]"><span class="descDialogue">Un nouvel ajout</span> à ta collection grandissante.</p>
             </div>
-            <button id="closeModalAjouter" class="cursor-pointer">&#x2715;</button>
+            <button id="closeModalAjouter" aria-label="button d'annuler l'action" class="cursor-pointer">&#x2715;</button>
         </div>
         <form id="formdialogue" action="" class="mt-4 bg-white">
             <div class="my-2">
                 <label for="plantDialogueName" >Nom du plante *</label><br>
-                <input id="plantDialogueName" type="text" class="p-2  rounded-lg border border-[#e2e8e0]  mt-2 w-full" placeholder="entrer le nom du plante" tabindex="0" required>
+                <input id="plantDialogueName" aria-invalid="true" aria-errormessage="plantDialogueNameError" type="text" class="p-2  rounded-lg border border-[#e2e8e0]  mt-2 w-full" placeholder="entrer le nom du plante" tabindex="0" required>
                 <p id="plantDialogueNameError" class="text-red"></p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="my-2">
                     <label for="plantDialogueCategorie" >Categorie *</label><br>
-                    <input id="plantDialogueCategorie" type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" tabindex="0" required>
+                    <input id="plantDialogueCategorie" aria-invalid="true" aria-errormessage="plantDialogueCategorieError"  type="text" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" tabindex="0" required>
                     <p id="plantDialogueCategorieError" class="text-red"></p>
                 </div>
                 <div class="my-2">
                     <label for="plantDialogueExposition" >Exposition du plante *</label><br>
-                    <input id="plantDialogueExposition" type="text" class="border border-[#e2e8e0] p-2 rounded-lg  mt-2" placeholder="entrer le nom du plante" tabindex="0" required>
+                    <input id="plantDialogueExposition" aria-invalid="true" aria-errormessage="plantDialogueExpositionError"  type="text" class="border border-[#e2e8e0] p-2 rounded-lg  mt-2" placeholder="entrer le nom du plante" tabindex="0" required>
                     <p id="plantDialogueExpositionError" class="text-red"></p>
                 </div>
             </div>
@@ -82,23 +82,23 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
                 <div class="my-2">
                     <label for="plantDialogueQuantite" >Quantité *</label><br>
-                    <input id="plantDialogueQuantite" type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0" min="0" tabindex="0"  required>
+                    <input id="plantDialogueQuantite" aria-invalid="true" aria-errormessage="plantDialogueQuantiteError"  type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0" min="0" tabindex="0"  required>
                     <p id="plantDialogueQuantiteError" class="text-red"></p>
                 </div>
                 <div class="my-2">
                     <label for="plantDialoguePrix">Prix (DH) *</label><br>
-                    <input id="plantDialoguePrix" type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0.00" min="0" tabindex="0" required>
+                    <input id="plantDialoguePrix" aria-invalid="true" aria-errormessage="plantDialoguePrixError"  type="number" class="border border-[#e2e8e0] p-2 rounded-lg mt-2" placeholder="0.00" min="0" tabindex="0" required>
                     <p id="plantDialoguePrixError" class="text-red"></p>
                 </div>
             </div>
 
             <div class="my-2">
                 <label for="plantDialogueImg">Enter l'url de l'image </label><br>
-                <input id="plantDialogueImg" type="text" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full" tabindex="0">
+                <input id="plantDialogueImg" aria-invalid="true" aria-errormessage="ajouter une plante"  type="text" class="p-2  rounded-lg border border-[#e2e8e0] mt-2 w-full" tabindex="0">
                 <p id="plantDialogueImgError"></p>
             </div>
             <p class="text-[#65756B]">* champs obligatoires</p>
-            <button id="ajoutModif" class="p-2 rounded bg-[#245C45] text-white cursor-pointer w-full mt-2">Ajouter</button>
+            <button id="ajoutModif" aria-label="ajouter une plante" class="p-2 rounded bg-[#245C45] text-white cursor-pointer w-full mt-2">Ajouter</button>
         </form>
     </dialog>
 

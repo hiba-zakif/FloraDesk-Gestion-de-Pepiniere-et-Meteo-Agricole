@@ -13,6 +13,7 @@ const wind = document.querySelector(`#wind`);
 const precipitation = document.querySelector("#Precipitation");
 const titreConseil = document.querySelector("#titreConseil");
 const descConseil = document.querySelector("#descConseil");
+const meteoError = document.querySelector(".meteoError");
 const loading = document.querySelector(".loading");
 const loadingStatistique = document.querySelector(".loadingStatistique");
 let plantes = [];
@@ -43,35 +44,39 @@ async function fetcherData(){
         const response = await fetch("js/plants.json");
 
         if(!response.ok){
-            gestionErreur(response);
+            throw new Error("problème de connexion");
+            
         }
 
-        
         const data = await response.json();
         
         return data.plants  
 
     }catch(error){
-        console.log(error);    
+         setTimeout(()=>{meteoError.textContent = error}, 1500);
+        loadingStatistique.textContent = ""; 
     }
 }
 
 async function loadData(){
-    if(!localStorage.getItem("plantes")){
-        const data = await fetcherData();
-        localStorage.setItem("plantes", JSON.stringify(data));
-    }
+        loadingStatistique.classList.remove("hidden");
+        if(!localStorage.getItem("plantes")){
+            const data = await fetcherData();
+            localStorage.setItem("plantes", JSON.stringify(data));
+        }
 
 
-    plantes = JSON.parse(localStorage.getItem("plantes"));
+        plantes = JSON.parse(localStorage.getItem("plantes"));
 
-    statistique()
+        loadingStatistique.classList.add("hidden");
+
+        statistique()
 }
 
 loadData();
 function statistique(){
 
-    loadingStatistique.classList.remove("hidden");
+    
     const totalRef = plantes.filter(plante=>plante.quantity != 0).length ;
     
     el_totalRef.textContent = totalRef;
@@ -84,21 +89,23 @@ function statistique(){
     const valeurFinance = plantes.reduce((somme , plante)=> somme + (plante.quantity * plante.price) , 0);
     el_valeurFin.textContent = `${valeurFinance} DH`;
 
-    loadingStatistique.classList.add("hidden");
+    
     
 }
 
 async function fetcherVille(){
    try {
          const response = await fetch(`https://customer-geocoding-api.open-meteo.com/v1/search?apikey=&name=${chercheVille.value}&count=10&language=en&format=json`);
-         if (!response.ok){
-            gestionErreur(response);
-         } 
         
-        const data = await response.json();        
-        return data.results;
+         if (!response.ok){
+            throw new Error("probleme de connexion");
+         }
+        
+        const data = await response.json();   
+        
+        return data;
    } catch (error) {
-        console.log(error);
+        
    }
 }
 
@@ -109,26 +116,31 @@ updateWeather.addEventListener("click",async ()=>{
         loading.classList.remove("hidden");
 
         const villes = await fetcherVille();
-        if (!villes.ok){
-            gestionErreur(villes);
-         }
-        const meteo = await fetcherMeteo(villes[0].latitude , villes[0].longitude);
-        if (!meteo.ok){
-            gestionErreur(meteo);
-         }
+        
+        if(!villes){
+            throw new Error("probleme de connexion")
+        }else if(!villes.results){
+            throw new Error("ville introuvable")
+        }
+        console.log(villes.results[0]);
+        
+        
+        const meteo = await fetcherMeteo(villes.results[0].latitude , villes.results[0].longitude);
 
-        loading.classList.add("hidden");
+       
+        
+        
+        
 
 
-        villePays.textContent = `${villes[0].name}, ${villes[0].country}`;
-        temperature.textContent = `${meteo.current.temperature_2m}°C`
-        console.log(meteo.current);
+        villePays.textContent = `${villes.results[0].name}, ${villes.results[0].country}`;
+        temperature.textContent = `${meteo.current.temperature_2m}°C`;
         wind.textContent = `${meteo.current.wind_speed_10m}`;
         precipitation.textContent = `${meteo.current.precipitation}`;
 
         const objMeteo = {
-            name : villes[0].name,
-            country : villes[0].country,
+            name : villes.results[0].name,
+            country : villes.results[0].country,
             temperature_2m : meteo.current.temperature_2m,
             wind_speed_10m : meteo.current.wind_speed_10m,
             precipitation : meteo.current.precipitation
@@ -152,8 +164,11 @@ updateWeather.addEventListener("click",async ()=>{
 
         titreConseil.textContent = titre
         descConseil.textContent = desc;
-   } catch (error) {
-    
+   } catch(error) {
+       meteoError.textContent = error
+       setTimeout(()=>{ meteoError.textContent = "";},1000)
+   }finally{
+    loading.classList.add("hidden");
    }
 
     
@@ -161,11 +176,10 @@ updateWeather.addEventListener("click",async ()=>{
 
 async function fetcherMeteo(latitude , longitude) {
     try {
-        console.log(latitude , longitude);
         
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`);
         if(!response.ok){
-            gestionErreur(response);
+            throw new Error("ok false");
         }
         
         const data = await response.json();
@@ -174,29 +188,31 @@ async function fetcherMeteo(latitude , longitude) {
         return data
     } catch (error) {
         console.log(error);
-        
+       
     }
 }
 
-chercheVille.addEventListener("input",async ()=>{    
-    listeOptions.textContent = "";
-    const villes = await fetcherVille();
-    
-    if(villes == undefined){
-        erreurchercherville.textContent = "ville non trouvable";
-        return
-    }else{
-        erreurchercherville.textContent = "";
-    }
-    
-
-    villes.forEach(element => {
-        const option = document.createElement("option");
-        listeOptions.append(option);
-        option.textContent = element.country;
-        option.value = element.name;
-    });
-})
+// chercheVille.addEventListener("input",async ()=>{    
+//     try {
+//         listeOptions.textContent = "";
+//         const villes = await fetcherVille();
+        
+//         if(!villes){
+//             throw new Error("probleme de connexion")
+//         }
+        
+//         console.log(villes.results);
+        
+//         villes.results.forEach(element => {
+//             const option = document.createElement("option");
+//             listeOptions.append(option);
+//             option.textContent = element.country;
+//             option.value = element.name;
+//         });
+//     } catch (error) {
+//         meteoError.textContent = error
+//     }
+// })
 
 if(localStorage.getItem("meteo")){
     const meteo = JSON.parse(localStorage.getItem("meteo"));

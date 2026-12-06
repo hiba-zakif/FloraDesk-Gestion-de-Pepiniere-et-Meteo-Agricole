@@ -89,19 +89,6 @@ closeModalAjouter.addEventListener("click", (() => {
 
 }))
 
-
-// annulerSuppression.addEventListener("click", (() => {
-//     modalSuppression.close();
-//     confirmSupression = false;
-// }))
-
-// suppressionTrue.addEventListener("click", (() => {
-//     modalSuppression.close();
-//     console.log("e");
-//     plantes = plantes.filter((e)=>e.id != plante.id)
-//     afficherPlantes(plantes);
-// }))
-
 ajoutModif.addEventListener("click",(e)=>{
     e.preventDefault();
     if(editID == null){
@@ -175,7 +162,7 @@ async function fetcherData(){
         return data.plants  
 
     }catch(error){
-        console.log(error);    
+        loadingStatistique.textContent = error.message   
     }
 }
 
@@ -213,24 +200,26 @@ async function loadData(){
 
 loadData();
 
-function afficherPlantes(plantes){
+function afficherPlantes(p_plantes){
     
-    if(plantes.length == 0){
+    if(p_plantes.length == 0){
         listePlantes.textContent = "la liste des plantes est vide!";
         return
     }
     
 
     listePlantes.textContent = "";
-    plantes.forEach(plante => {
+    p_plantes.forEach(plante => {
         const article = document.createElement("article");
         listePlantes.append(article);
+        article.setAttribute("aria-label","plante ${plante.name}");
         
         const img = document.createElement("img");
         article.append(img);
         img.src = plante.image;
         img.className="rounded-t-lg w-full h-[140px]";
         img.setAttribute("alt",plante.name);
+        article.setAttribute("aria-label","nom du plante : ${plante.name}");
 
         const content = document.createElement("div");
         article.append(content);
@@ -244,12 +233,14 @@ function afficherPlantes(plantes){
         header.append(categorie);
         categorie.className = "text-[#245C45] text-xs font-semibold";
         categorie.textContent = plante.category;
+        article.setAttribute("aria-label","categorie de plante ${plante.category}");
 
         if(plante.quantity <= 5){
             const badgeStock = document.createElement("p");
             header.append(badgeStock);
             badgeStock.className = "bg-[#FCECEA] text-[#B53E36] w-fit p-1 rounded-lg justify-self-end";
             badgeStock.textContent = "Stock critique";
+            article.setAttribute("aria-label","cette plante est en stock critique");
         }
 
         const name = document.createElement("h3");
@@ -282,6 +273,7 @@ function afficherPlantes(plantes){
         const iconModifier = document.createElement("i");
         btnModifier.append(iconModifier);
         iconModifier.className = "fa-solid fa-pen-to-square";
+        iconModifier.setAttribute("aria-label","button modifier");
     
         const btnSupprimer = document.createElement("button");
         btns.append(btnSupprimer);
@@ -290,6 +282,7 @@ function afficherPlantes(plantes){
         const iconSupprimer = document.createElement("i");
         btnSupprimer.append(iconSupprimer);
         iconSupprimer.className = "fa-solid fa-trash";
+        iconSupprimer.setAttribute("aria-label","button supprimer");
 
         btnSupprimer.addEventListener("click",()=>{
             const confirmSupression = confirm("etes-vous sure de supprimer cet element!")
@@ -298,8 +291,10 @@ function afficherPlantes(plantes){
                 return
             }else{
                 plantes = plantes.filter((e)=>e.id != plante.id);
+                p_plantes = p_plantes.filter((e)=>e.id != plante.id);
                 localStorage.setItem("plantes",JSON.stringify(plantes));
-                afficherPlantes(plantes);
+                afficherPlantes(p_plantes);
+
                 const p = document.createElement("p");
                 section.prepend(p);
                 p.textContent = "plante supprimer avec succée";
@@ -453,7 +448,8 @@ function modification(){
 }
 
 function chercherNom(plantes){
-    const resultat = plantes.filter((plante)=>plante.name.toLowerCase().includes(chercher.value.trim().toLowerCase()) || plante.scientificName.toLowerCase().includes(chercher.value.trim().toLowerCase())) 
+    
+    const resultat = plantes.filter((plante)=> plante.name.toLowerCase().includes(chercher.value.trim().toLowerCase()) ) 
     return resultat   
 }
 function f_filtrerCatégorie(plantes){
