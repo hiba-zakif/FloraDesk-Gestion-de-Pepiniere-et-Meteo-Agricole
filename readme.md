@@ -156,10 +156,10 @@ Cette API permet de récupérer les données météo selon les coordonnées géo
 Ajoutez ici les captures d'écran de votre application.
 
 ### Dashboard
-![Dashboard](assets/images/image4.png)
+![Dashboard](assets/img/image4.png)
 
 ### Inventaire des plantes
-![Inventory](assets/images/image5.png)
+![Inventory](assets/img/image5.png)
 
 ## 🔗 Liens du projet
 
